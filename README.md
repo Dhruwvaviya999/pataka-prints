@@ -2,7 +2,7 @@
 
 A small poster shop that covers the last five screens before "order placed": **listing → bag → coupons → checkout → success**. It's one responsive web build that works from a 360 px phone up to a 1440 px desktop.
 
-- **Live demo:** _add your Vercel link here_
+- **Live demo:** [patakaprints.vercel.app](https://patakaprints.vercel.app)
 - **Design notes and trade-offs:** [THOUGHT_PROCESS.md](THOUGHT_PROCESS.md)
 - **Screenshots:** [screenshots/](screenshots/) (desktop and mobile for all five screens)
 
