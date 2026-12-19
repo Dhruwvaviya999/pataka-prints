@@ -15,7 +15,6 @@ A small poster shop that covers the last five screens before "order placed": **l
 | **React Router** | Real URLs for every screen, plus scroll restoration. Listing filters live in the query string. |
 | **`useReducer` + Context** | One plain-data store, persisted to `localStorage`. I didn't need a state library. |
 | **Plain CSS + custom properties** | Full control over the look, with tokens in one place. No UI kit. |
-| **Vitest** | Unit tests for the parts that must never be wrong: totals, coupons, validation. |
 
 There's **no backend**. Products, coupons, addresses and payments are mocked in `src/data` and `src/api`, and calls are async with a small delay so loading states are real.
 
@@ -24,7 +23,6 @@ There's **no backend**. Products, coupons, addresses and payments are mocked in 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # unit tests (pricing, coupons, card/UPI/address validation)
 npm run build      # type-check + production build into dist/
 npm run preview    # serve the production build
 ```
@@ -54,7 +52,7 @@ src/
   data/               Mock catalogue, colourways, coupons, addresses, banks
   api/                Mock async APIs: catalogue fetch, payment gateway
   lib/                Pure logic, no React: pricing, coupons, payment &
-                      address validation, formatting, dates, receipt (+ tests)
+                      address validation, formatting, dates, receipt
   store/              Reducer, persistence, and the useBag() selector hook
   components/         Reusable UI: PosterArt, ProductCard, Sheet, Toast,
                       PriceSummary, VariantSheet, Header/Footer, Icon

@@ -39,7 +39,7 @@ Hovering a card (or swiping on mobile) shows the same print framed in a room, fo
 
 ## With more time
 
-- Component tests with Testing Library, plus an end-to-end test of the full flow and an automated axe accessibility check in CI.
+- Automated tests: unit tests for the pricing and coupon rules, component tests, an end-to-end run of the full flow, and an axe accessibility check in CI.
 - A product detail page with a zoomable poster and size comparison against furniture.
 - A real stock model: sizes selling out while they sit in a bag, with a warning at checkout.
 - Server-side coupon validation and idempotency keys on payment, which are the two things a mock can't really prove.
