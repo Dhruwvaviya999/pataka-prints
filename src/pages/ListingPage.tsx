@@ -14,6 +14,10 @@ import { Icon } from '../components/Icon';
 
 const CATEGORIES: (Category | 'all')[] = ['all', 'bauhaus', 'swiss', 'memphis', 'op-art'];
 
+// ignore junk values in the url instead of crashing
+const oneOf = <T extends string>(value: string | null, allowed: readonly T[], fallback: T): T =>
+  allowed.includes(value as T) ? (value as T) : fallback;
+
 export function ListingPage({ wishlistOnly = false }: { wishlistOnly?: boolean }) {
   useDocumentTitle(wishlistOnly ? 'Wishlist' : 'Prints that go off');
   const { state, dispatch } = useStore();
@@ -26,9 +30,9 @@ export function ListingPage({ wishlistOnly = false }: { wishlistOnly?: boolean }
   const [params, setParams] = useSearchParams();
   const query: CatalogQuery = {
     q: params.get('q') ?? '',
-    category: (params.get('category') as Category | null) ?? 'all',
-    price: (params.get('price') as PriceBand | null) ?? 'all',
-    sort: (params.get('sort') as SortKey | null) ?? 'featured',
+    category: oneOf(params.get('category'), CATEGORIES, 'all'),
+    price: oneOf(params.get('price'), Object.keys(PRICE_BANDS) as PriceBand[], 'all'),
+    sort: oneOf(params.get('sort'), Object.keys(SORT_LABELS) as SortKey[], 'featured'),
   };
   const setQuery = (key: keyof CatalogQuery, value: string, defaultValue: string) => {
     const next = new URLSearchParams(params);
