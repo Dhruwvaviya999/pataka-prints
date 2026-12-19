@@ -79,11 +79,11 @@ export function ListingPage({ wishlistOnly = false }: { wishlistOnly?: boolean }
               </h1>
             </div>
           </section>
-          <div className="marquee" aria-label="Free delivery on orders of ₹999 and above. Use GOOFF15 for 15% off.">
+          <div className="marquee" aria-label="Free delivery on orders above ₹999. Use GOOFF15 for 15% off.">
             <div className="marquee__track" aria-hidden="true">
               {[0, 1].map((k) => (
                 <span key={k}>
-                  Free delivery on ₹999+ ✺ 15% off with GOOFF15 ✺ 250 gsm matte paper ✺ Ships flat in 3 days ✺ Loud walls, happy
+                  Free delivery above ₹999 ✺ 15% off with GOOFF15 ✺ 250 gsm matte paper ✺ Ships flat in 3 days ✺ Loud walls, happy
                   people ✺&nbsp;
                 </span>
               ))}

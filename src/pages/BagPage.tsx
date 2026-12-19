@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useBag, useStore } from '../store/hooks';
 import { lineIdFor } from '../store/reducer';
 import type { PricedLine } from '../lib/pricing';
-import { FREE_DELIVERY_THRESHOLD } from '../lib/pricing';
+import { FREE_DELIVERY_FROM } from '../lib/pricing';
 import { formatINR, pluralise } from '../lib/format';
 import { SIZE_DIMENSIONS } from '../data/products';
 import { PosterArt } from '../components/PosterArt';
@@ -65,7 +65,7 @@ export function BagPage() {
     });
   };
 
-  const progress = Math.min(100, (totals.subtotal / FREE_DELIVERY_THRESHOLD) * 100);
+  const progress = Math.min(100, (totals.subtotal / FREE_DELIVERY_FROM) * 100);
 
   return (
     <div className="container bag">
@@ -96,8 +96,8 @@ export function BagPage() {
               role="progressbar"
               aria-label="Progress towards free delivery"
               aria-valuemin={0}
-              aria-valuemax={FREE_DELIVERY_THRESHOLD}
-              aria-valuenow={Math.min(totals.subtotal, FREE_DELIVERY_THRESHOLD)}
+              aria-valuemax={FREE_DELIVERY_FROM}
+              aria-valuenow={Math.min(totals.subtotal, FREE_DELIVERY_FROM)}
             >
               <span style={{ width: `${progress}%` }} />
             </div>

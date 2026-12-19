@@ -67,7 +67,7 @@ src/
 ## Pricing rules
 
 - Money is in whole rupees and always shown in Indian format (`₹1,299`, `₹12,499`, `₹1,00,000`).
-- **Delivery** is free for orders of **₹999 and above** (subtotal after product discounts, before the coupon). Otherwise it's ₹49.
+- **Delivery** is free only for orders **above ₹999** (subtotal after product discounts, before the coupon). At ₹999 or less it's ₹49, and the bag shows how much more unlocks free delivery.
 - **Coupons:** one at a time. The minimum order is checked on eligible items. Percentage coupons are rounded down and capped. If the bag changes and a coupon no longer qualifies, it stays visible with the reason but stops discounting.
 - **Cash on delivery** is only offered when the payable amount is under ₹5,000.
 - Max 5 of the same print and variant per order.

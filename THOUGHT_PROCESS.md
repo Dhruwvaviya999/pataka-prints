@@ -21,7 +21,7 @@ Hovering a card (or swiping on mobile) shows the same print framed in a room, fo
 
 **Rules I had to pick, and why:**
 - *Free delivery is judged before the coupon is applied.* Otherwise applying a coupon could knock the order under ₹999 and add a delivery fee, which feels like a punishment.
-- *"Above ₹999" means ₹999 and above*, and the UI copy says exactly that. Primary School A2 costs exactly ₹999, so the edge is testable.
+- *"Above ₹999" is taken literally*: ₹999 itself still pays ₹49, and free delivery starts at ₹1,000. The UI copy says "above ₹999", and at exactly ₹999 the bag says "Add ₹1 more". Primary School A2 costs exactly ₹999, so the edge is easy to test.
 - *A coupon that stops qualifying isn't silently deleted.* It stays visible with the reason and stops discounting. If the shopper adds back an item, it works again.
 - *Percentage discounts round down* so we never over-discount by a rupee.
 - *COD uses the final payable amount* (under ₹5,000), since that's the cash the courier collects.
