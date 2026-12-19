@@ -2,8 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { PRODUCTS } from '../data/products';
 import type { Product } from '../types';
 
-// Mock catalogue API. The data is bundled JSON-like TypeScript, but we still fetch it
-// asynchronously with a delay so the loading and error states are real, not pretend.
+// fake delay so the loading and error states actually show up
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 let cache: Product[] | null = null;
@@ -11,7 +10,7 @@ let cache: Product[] | null = null;
 export async function fetchProducts(): Promise<Product[]> {
   if (cache) return cache;
   await wait(900);
-  // Visit /?mockError to see the error state.
+  // open /?mockError to test the error state
   if (new URLSearchParams(window.location.search).has('mockError')) {
     throw new Error('The catalogue server did not respond.');
   }

@@ -9,10 +9,7 @@ interface SheetProps {
   narrow?: boolean;
 }
 
-/**
- * A modal built on the native <dialog>: focus is trapped, Escape closes it and focus returns to
- * the button that opened it. Bottom sheet on phones, centred panel on larger screens.
- */
+// native <dialog> gives us focus trap + esc for free
 export function Sheet({ open, onClose, title, children, narrow }: SheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -34,7 +31,7 @@ export function Sheet({ open, onClose, title, children, narrow }: SheetProps) {
         onClose();
       }}
       onClick={(e) => {
-        if (e.target === ref.current) onClose(); // click on the backdrop
+        if (e.target === ref.current) onClose(); // backdrop click
       }}
     >
       {open && (

@@ -23,7 +23,7 @@ export interface PaymentForm {
   method: PaymentMethodId;
   upiChoice: UpiChoice;
   upiId: string;
-  cardChoice: string; // a saved card id, or "new"
+  cardChoice: string; // card id or "new"
   savedCvv: string;
   cardNumber: string;
   cardExpiry: string;
@@ -45,7 +45,6 @@ export const initialPaymentForm = (method: PaymentMethodId): PaymentForm => ({
   bank: '',
 });
 
-/** Is the chosen method ready to pay? If not, `hint` tells the shopper what's missing. */
 export function paymentReadiness(f: PaymentForm, payable: number): { ready: boolean; hint: string } {
   const ok = { ready: true, hint: '' };
   switch (f.method) {
@@ -65,7 +64,6 @@ export function paymentReadiness(f: PaymentForm, payable: number): { ready: bool
   }
 }
 
-/** A short, masked description of how the shopper paid, for the success screen and receipt. */
 export function paymentLabel(f: PaymentForm): string {
   switch (f.method) {
     case 'upi':
@@ -141,7 +139,7 @@ export function PaymentSection({ form, onChange, payable }: Props) {
 
 type PanelProps = { form: PaymentForm; onChange: (patch: Partial<PaymentForm>) => void };
 
-/** Errors appear once a field has been left (blurred), not while the shopper is still typing. */
+// show errors only after blur
 function useTouched() {
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   return { touched, touch: (name: string) => setTouched((t) => ({ ...t, [name]: true })) };

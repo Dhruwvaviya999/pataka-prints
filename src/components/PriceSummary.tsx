@@ -8,7 +8,6 @@ interface Props {
   payableLabel?: string;
 }
 
-/** The price breakdown. Every row is derived from the same totals object, so it always adds up. */
 export function PriceSummary({ totals, couponCode, payableLabel = 'Amount payable' }: Props) {
   const savings = totals.productDiscount + totals.couponDiscount;
   return (

@@ -22,7 +22,7 @@ export function ListingPage({ wishlistOnly = false }: { wishlistOnly?: boolean }
   const navigate = useNavigate();
   const [adding, setAdding] = useState<Product | null>(null);
 
-  // Filters live in the URL, so they survive a refresh and can be shared.
+  // filters live in the url
   const [params, setParams] = useSearchParams();
   const query: CatalogQuery = {
     q: params.get('q') ?? '',

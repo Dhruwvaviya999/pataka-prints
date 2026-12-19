@@ -2,9 +2,7 @@ import type { Address, BagLine, Order, PaymentMethodId, SizeId } from '../types'
 import { MAX_QTY_PER_LINE } from '../lib/pricing';
 import { SEED_ADDRESSES } from '../data/checkout';
 
-// All persistent app state lives here. It is plain data, so it can be saved to localStorage
-// as-is. Anything that can be calculated (prices, totals, coupon savings) is NOT stored:
-// it is derived in selectors, which is what keeps every screen in sync.
+// only raw data here, totals are computed in selectors
 
 export interface StoreState {
   bag: BagLine[];
@@ -42,7 +40,6 @@ export type Action =
   | { type: 'order/place'; order: Order }
   | { type: 'store/hydrate'; state: StoreState };
 
-/** One line per product + size + colourway. Adding the same variant again bumps its quantity. */
 export const lineIdFor = (productId: string, sizeId: SizeId, colourwayId: string) =>
   `${productId}:${sizeId}:${colourwayId}`;
 
@@ -67,7 +64,7 @@ export function reducer(state: StoreState, action: Action): StoreState {
     case 'bag/remove':
       return { ...state, bag: state.bag.filter((l) => l.lineId !== action.lineId) };
     case 'bag/restore': {
-      // Undo: put the line back where it was (or merge if the shopper re-added it meanwhile).
+      // undo: put it back at the same spot (or merge if re-added)
       const existing = state.bag.find((l) => l.lineId === action.line.lineId);
       if (existing) {
         return {
@@ -86,7 +83,7 @@ export function reducer(state: StoreState, action: Action): StoreState {
       if (newId === line.lineId) return state;
       const target = state.bag.find((l) => l.lineId === newId);
       if (target) {
-        // The new variant is already in the bag: merge the two lines.
+        // already in bag, merge
         return {
           ...state,
           bag: state.bag

@@ -11,10 +11,6 @@ export function useStore() {
   return ctx;
 }
 
-/**
- * Everything a screen needs to show the bag and its money, derived from the raw state.
- * The bag, coupons, checkout and success screens all call this, so their numbers always agree.
- */
 export function useBag() {
   const { state } = useStore();
   const { bag, couponCode } = state;
@@ -24,7 +20,7 @@ export function useBag() {
     const lines = priceLines(bag, findProduct);
     const coupon = COUPONS.find((c) => c.code === couponCode);
     const couponEvaluation = coupon ? evaluateCoupon(coupon, lines, now) : null;
-    // An applied coupon only counts while its rules still hold (e.g. the shopper removed items).
+    // drop the coupon if the bag no longer qualifies
     const couponDiscount = couponEvaluation?.status === 'available' ? couponEvaluation.discount : 0;
     const totals = computeTotals(lines, couponDiscount);
     const ranked = rankCoupons(COUPONS, lines, now);

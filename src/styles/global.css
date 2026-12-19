@@ -1,4 +1,4 @@
-/* ───────────────────────── Tokens ───────────────────────── */
+/* tokens */
 :root {
   --ink: #141414;
   --ink-2: #3d3c38;
@@ -31,7 +31,7 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* ───────────────────────── Base ───────────────────────── */
+/* base */
 *,
 *::before,
 *::after {
@@ -135,7 +135,7 @@ main:focus {
   top: 12px;
 }
 
-/* ───────────────────────── Buttons ───────────────────────── */
+/* buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -224,7 +224,7 @@ main:focus {
   background: rgb(20 20 20 / 0.07);
 }
 
-/* ───────────────────────── Form fields ───────────────────────── */
+/* form fields */
 .field {
   display: grid;
   gap: 6px;
@@ -281,7 +281,7 @@ main:focus {
   margin-top: 1px;
 }
 
-/* ───────────────────────── Header ───────────────────────── */
+/* header */
 .header {
   position: sticky;
   top: 0;
@@ -399,7 +399,7 @@ main:focus {
   }
 }
 
-/* ───────────────────────── Footer (always visible) ───────────────────────── */
+/* footer (always visible) */
 .footer {
   position: fixed;
   left: 0;
@@ -415,7 +415,7 @@ main:focus {
   font-weight: 500;
 }
 
-/* ───────────────────────── Toast ───────────────────────── */
+/* toast */
 .toast-region {
   position: fixed;
   top: calc(var(--header-h) + 12px);
@@ -465,7 +465,7 @@ main:focus {
   }
 }
 
-/* ───────────────────────── Sheet (dialog) ───────────────────────── */
+/* sheet (dialog) */
 .sheet {
   width: min(920px, calc(100vw - 32px));
   max-width: none;
@@ -533,7 +533,7 @@ main:focus {
   }
 }
 
-/* ───────────────────────── Shared bits ───────────────────────── */
+/* shared bits */
 .price {
   display: flex;
   flex-wrap: wrap;

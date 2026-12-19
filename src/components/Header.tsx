@@ -9,7 +9,7 @@ export function Header({ calm }: { calm: boolean }) {
   const count = totals.itemCount;
 
   if (calm) {
-    // Checkout: fewer distractions, a clear sense of progress and safety.
+    // simpler header on checkout
     return (
       <header className="header header--calm">
         <div className="container header__inner">

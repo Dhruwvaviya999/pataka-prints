@@ -25,7 +25,6 @@ export function AddressCard({ address }: { address: Address }) {
   );
 }
 
-/** Pick a saved address, or add a new one (saved on this device only). */
 export function AddressSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [mode, setMode] = useState<'list' | 'add'>('list');
   const close = () => {

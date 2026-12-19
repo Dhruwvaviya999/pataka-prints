@@ -90,7 +90,7 @@ export function Icon({ name, size = 20, filled = false }: { name: IconName; size
   );
 }
 
-/** The Pataka firecracker star, used in the logo and on the success screen. */
+// logo star
 export function Burst({ size = 26, color = 'currentColor' }: { size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">

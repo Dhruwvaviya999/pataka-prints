@@ -7,17 +7,16 @@ export const StoreContext = createContext<{ state: StoreState; dispatch: Dispatc
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, loadState);
 
-  // Persist every change, so the bag survives a refresh or a browser restart.
   useEffect(() => saveState(state), [state]);
 
-  // Keep several open tabs in sync: a bag change in one tab shows up in the others.
+  // keep tabs in sync
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key !== STORAGE_KEY || !e.newValue) return;
       try {
         dispatch({ type: 'store/hydrate', state: sanitise(JSON.parse(e.newValue)) });
       } catch {
-        /* ignore malformed data from other tabs */
+        /* ignore bad data */
       }
     };
     window.addEventListener('storage', onStorage);

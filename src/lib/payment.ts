@@ -1,5 +1,3 @@
-// Pure validation and formatting for the mocked payment forms. No card data ever leaves the page.
-
 export type CardBrand = 'visa' | 'mastercard' | 'rupay';
 
 export const CARD_BRAND_LABELS: Record<CardBrand, string> = {
@@ -22,14 +20,13 @@ export function detectCardBrand(value: string): CardBrand | null {
   return null;
 }
 
-/** "4111111111111111" → "4111 1111 1111 1111" */
 export function formatCardNumber(value: string): string {
   return digitsOnly(value)
     .slice(0, 16)
     .replace(/(\d{4})(?=\d)/g, '$1 ');
 }
 
-/** "0829" → "08/29"; a leading 2–9 becomes "02"–"09". */
+// 0829 -> 08/29, a single 2-9 becomes 02-09
 export function formatExpiry(value: string): string {
   let d = digitsOnly(value).slice(0, 4);
   if (d.length === 1 && Number(d) > 1) d = `0${d}`;

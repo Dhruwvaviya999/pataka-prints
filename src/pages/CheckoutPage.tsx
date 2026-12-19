@@ -29,7 +29,7 @@ export function CheckoutPage() {
   const [dayIndex, setDayIndex] = useState(0);
   const [windowIndex, setWindowIndex] = useState(0);
 
-  // Remember the last used method, unless it no longer applies (COD on a big order).
+  // reuse last method, unless it's COD and the order is over the limit
   const [form, setForm] = useState<PaymentForm>(() => {
     const last = state.lastPaymentMethod;
     return initialPaymentForm(last === 'cod' && totals.payable >= COD_LIMIT ? 'upi' : (last ?? 'upi'));
@@ -39,7 +39,7 @@ export function CheckoutPage() {
   const [status, setStatus] = useState<'idle' | 'processing' | 'failed'>('idle');
   const [failure, setFailure] = useState('');
   const [summaryOpen, setSummaryOpen] = useState(false);
-  const inFlight = useRef(false); // blocks double taps even before React re-renders the disabled button
+  const inFlight = useRef(false); // guard against double taps
 
   const couponApplied = couponEvaluation?.status === 'available';
 

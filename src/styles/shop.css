@@ -1,4 +1,4 @@
-/* ───────────────────────── Hero + marquee ───────────────────────── */
+/* hero + marquee */
 .hero {
   padding: clamp(28px, 6vw, 64px) 0 clamp(20px, 3vw, 32px);
   border-bottom: 2px solid var(--ink);
@@ -62,7 +62,7 @@
   color: var(--ink-2);
 }
 
-/* ───────────────────────── Toolbar ───────────────────────── */
+/* toolbar */
 .toolbar {
   display: grid;
   grid-template-columns: minmax(220px, 320px) 1fr auto;
@@ -170,7 +170,7 @@
   }
 }
 
-/* ───────────────────────── Grid + card ───────────────────────── */
+/* grid + card */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -361,7 +361,7 @@
   border-color: transparent;
 }
 
-/* ───────────────────────── Variant sheet ───────────────────────── */
+/* variant sheet */
 .variant {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);

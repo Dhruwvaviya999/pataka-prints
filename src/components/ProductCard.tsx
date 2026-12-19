@@ -22,7 +22,7 @@ export function ProductCard({ product, wished, onToggleWish, onAdd }: Props) {
   return (
     <article className={`card${soldOut ? ' card--soldout' : ''}`}>
       <div className="card__media">
-        {/* Swipe on touch screens, hover on desktop: the print, then the print in a room. */}
+        {/* swipe on mobile, hover on desktop */}
         <div
           className="card__track"
           onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}

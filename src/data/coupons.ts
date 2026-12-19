@@ -1,6 +1,6 @@
 import type { Coupon } from '../types';
 
-/** End of the day `days` from today. Keeps the mock coupons evergreen (one is always expired). */
+// relative to today so the mock coupons never go stale
 function daysFromToday(days: number): Date {
   const d = new Date();
   d.setDate(d.getDate() + days);

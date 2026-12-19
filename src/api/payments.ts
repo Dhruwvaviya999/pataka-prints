@@ -1,7 +1,6 @@
 import type { PaymentMethodId } from '../types';
 
-// Mock payment gateway. Nothing is sent anywhere and no card data is stored.
-// Test failures: UPI ID fail@upi, or a card ending in 0002 (e.g. 4000 0000 0000 0002).
+// mock gateway. fail@upi or any card ending in 0002 will fail
 
 export interface PaymentRequest {
   method: PaymentMethodId;

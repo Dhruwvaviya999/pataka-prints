@@ -14,7 +14,7 @@ function Layout() {
   const calm = pathname.startsWith('/checkout');
   const isFirstRender = useRef(true);
 
-  // After client-side navigation, move focus to the new page so screen readers announce it.
+  // move focus to the new page on route change (screen readers)
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;

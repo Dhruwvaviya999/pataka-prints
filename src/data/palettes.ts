@@ -1,6 +1,6 @@
 import type { Colourway } from '../types';
 
-// Named colourways. Order inside `colors`: background, accent 1, accent 2, accent 3, ink.
+// colors: bg, accent1, accent2, accent3, ink
 export const PALETTES = {
   primary: { id: 'primary', name: 'Primary', colors: ['#F1E9DA', '#E63322', '#1F4E9C', '#F2B705', '#161616'] },
   night: { id: 'night', name: 'Night', colors: ['#15171C', '#ECE6D6', '#FF5B3A', '#3D7BFF', '#F3EFE4'] },

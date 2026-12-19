@@ -14,7 +14,6 @@ interface VariantSheetProps {
   onConfirm: (sizeId: SizeId, colourwayId: string) => void;
 }
 
-/** Pick a colourway and a size before adding to the bag (or change them from the bag). */
 export function VariantSheet({ product, mode, initial, onClose, onConfirm }: VariantSheetProps) {
   return (
     <Sheet open={product !== null} onClose={onClose} title={mode === 'add' ? 'Choose your print' : 'Change size or colourway'}>

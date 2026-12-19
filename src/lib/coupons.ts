@@ -6,13 +6,9 @@ import type { PricedLine } from './pricing';
 export interface CouponEvaluation {
   coupon: Coupon;
   status: 'available' | 'locked' | 'expired';
-  /** Value of the items this coupon counts (all items, or one category). */
   eligibleSubtotal: number;
-  /** What the coupon saves right now. 0 unless available. */
   discount: number;
-  /** Rupees still needed to unlock it. */
   shortfall: number;
-  /** Why it can't be used, in words a shopper understands. */
   reason: string | null;
 }
 
@@ -60,7 +56,7 @@ export interface RankedCoupons {
   best: CouponEvaluation | null;
 }
 
-/** Available coupons by savings (best first); locked ones by how close they are; expired last. */
+// best saving first, then locked (closest first), expired last
 export function rankCoupons(coupons: Coupon[], lines: PricedLine[], now: Date): RankedCoupons {
   const evaluations = coupons.map((c) => evaluateCoupon(c, lines, now));
   const available = evaluations
@@ -74,7 +70,6 @@ export function rankCoupons(coupons: Coupon[], lines: PricedLine[], now: Date): 
 
 export type CodeCheck = { ok: true; coupon: Coupon } | { ok: false; error: string };
 
-/** Validates a code typed by hand and explains exactly what is wrong. */
 export function checkCouponCode(
   input: string,
   coupons: Coupon[],

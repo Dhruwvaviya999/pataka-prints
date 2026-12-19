@@ -1,13 +1,9 @@
 import type { BagLine, Colourway, Product, SizeVariant } from '../types';
 
-// The single source of truth for money. Every screen derives its numbers from these functions,
-// so the bag, coupons, checkout and success screens can never disagree.
-
-export const FREE_DELIVERY_THRESHOLD = 999; // free delivery only ABOVE ₹999: ₹999 itself pays the fee
-/** The smallest subtotal that ships free (₹1,000), used for "Add ₹X more" and the progress bar. */
+export const FREE_DELIVERY_THRESHOLD = 999; // above 999, not at 999
 export const FREE_DELIVERY_FROM = FREE_DELIVERY_THRESHOLD + 1;
 export const DELIVERY_FEE = 49;
-export const COD_LIMIT = 5000; // cash on delivery only for orders under ₹5,000
+export const COD_LIMIT = 5000; // COD only under 5000
 export const MAX_QTY_PER_LINE = 5;
 
 export interface PricedLine {
@@ -24,9 +20,7 @@ export interface PricedLine {
 export interface BagTotals {
   itemCount: number;
   totalMrp: number;
-  /** MRP minus selling price, across all items. */
   productDiscount: number;
-  /** What the items cost after product discounts, before coupons and delivery. */
   subtotal: number;
   couponDiscount: number;
   deliveryFee: number;
@@ -35,7 +29,7 @@ export interface BagTotals {
   amountToFreeDelivery: number;
 }
 
-/** Joins bag lines with catalogue data. Lines whose product, size or colourway no longer exist are dropped. */
+// skips lines whose product/size/colourway no longer exists
 export function priceLines(lines: BagLine[], findProduct: (id: string) => Product | undefined): PricedLine[] {
   const priced: PricedLine[] = [];
   for (const line of lines) {
@@ -57,10 +51,7 @@ export function priceLines(lines: BagLine[], findProduct: (id: string) => Produc
   return priced;
 }
 
-/**
- * Totals for a bag. Free delivery is judged on the subtotal after product discounts but
- * before the coupon, so applying a coupon can never make delivery suddenly cost money.
- */
+// free delivery is checked before the coupon, so a coupon cannot add a delivery fee
 export function computeTotals(lines: PricedLine[], couponDiscount = 0): BagTotals {
   const itemCount = lines.reduce((n, l) => n + l.line.qty, 0);
   const totalMrp = lines.reduce((n, l) => n + l.lineMrp, 0);

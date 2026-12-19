@@ -1,18 +1,13 @@
-// Shared domain types. Data, state and UI all speak in these terms.
-
 export type Category = 'bauhaus' | 'swiss' | 'memphis' | 'op-art';
 export type SizeId = 'A4' | 'A3' | 'A2';
 
 export interface SizeVariant {
   id: SizeId;
-  /** Selling price in whole rupees. */
   price: number;
-  /** Maximum retail price in whole rupees (shown struck through). */
   mrp: number;
   inStock: boolean;
 }
 
-/** A colourway is a palette the poster is printed in: [background, accent 1, accent 2, accent 3, ink]. */
 export interface Colourway {
   id: string;
   name: string;
@@ -25,7 +20,6 @@ export interface Product {
   brand: string;
   category: Category;
   description: string;
-  /** Seed for the generative artwork, so every print is unique but stable. */
   seed: number;
   colourways: Colourway[];
   sizes: SizeVariant[];
@@ -44,14 +38,13 @@ export interface Coupon {
   title: string;
   description: string;
   type: 'flat' | 'percent';
-  /** Rupees for flat coupons, percent for percentage coupons. */
+  // rupees if flat, % if percent
   value: number;
-  /** Upper limit on a percentage coupon's discount. */
+  // cap for % coupons
   maxDiscount?: number;
-  /** Minimum value of eligible items (after product discounts). */
   minOrder: number;
   expiresAt: Date;
-  /** When set, only prints in this category count and get discounted. */
+  // if set, only this category counts
   category?: Category;
   terms: string[];
 }

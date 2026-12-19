@@ -53,7 +53,7 @@ export function SuccessPage() {
       try {
         await navigator.share({ title: `Pataka order ${order.id}`, text: receipt });
       } catch {
-        /* the shopper closed the share sheet */
+        /* share cancelled */
       }
       return;
     }

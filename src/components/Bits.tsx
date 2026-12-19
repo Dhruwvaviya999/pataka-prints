@@ -4,7 +4,6 @@ import { discountPercent } from '../data/products';
 import { MAX_QTY_PER_LINE } from '../lib/pricing';
 import { Icon } from './Icon';
 
-/** Price, MRP struck through and discount %. Screen readers hear "₹599, MRP ₹999, 40% off". */
 export function Price({ price, mrp, from = false }: { price: number; mrp: number; from?: boolean }) {
   const off = discountPercent(price, mrp);
   return (
@@ -60,7 +59,6 @@ export function useDocumentTitle(title: string) {
   }, [title]);
 }
 
-/** An empty frame hanging on a nail: used for the empty bag and empty wishlist. */
 export function EmptyFrame() {
   return (
     <svg width="150" height="170" viewBox="0 0 150 170" aria-hidden="true">

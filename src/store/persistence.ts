@@ -4,7 +4,6 @@ import { initialState, type StoreState } from './reducer';
 
 export const STORAGE_KEY = 'pataka:store:v1';
 
-/** Reads saved state, dropping anything that no longer matches the catalogue. Never throws. */
 export function loadState(): StoreState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -40,6 +39,6 @@ export function saveState(state: StoreState) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Storage full or blocked (private mode): the app keeps working, it just won't remember.
+    // storage full or private mode, skip saving
   }
 }

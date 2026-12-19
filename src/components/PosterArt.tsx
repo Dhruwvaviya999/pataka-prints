@@ -1,13 +1,12 @@
 import { memo, useId, type ReactNode } from 'react';
 import type { Category, Colourway } from '../types';
 
-// Every product image is generated here as SVG: same seed → same poster, new colourway → same
-// composition in new colours. No image can ever fail to load, and variants change the picture.
+// posters are drawn as svg from a seed, colourway just swaps the palette
 
 const W = 300;
-const H = 424; // A-series ratio (1 : √2)
+const H = 424; // A-series ratio
 
-/** Small deterministic random number generator (mulberry32). */
+// mulberry32
 function rng(seed: number) {
   let a = seed * 9301 + 49297;
   return () => {
@@ -167,7 +166,7 @@ function opArt(seed: number, c: Colors, uid: string): ReactNode {
   const variant = seed % 3;
 
   if (variant === 0) {
-    // Ripple: bands whose edges follow sine waves, strongest in the middle.
+    // ripple
     const n = 26;
     const edge = (i: number, x: number) =>
       (i * H) / n + 16 * Math.sin((Math.PI * i) / n) * Math.sin(x / 34 + i * 0.35 + seed);
@@ -187,7 +186,7 @@ function opArt(seed: number, c: Colors, uid: string): ReactNode {
   }
 
   if (variant === 1) {
-    // Rings, with the left half inverted and shifted: the classic op-art split.
+    // rings, left half inverted
     const cx = 150 + (r() - 0.5) * 60;
     const cy = 212 + (r() - 0.5) * 90;
     const step = 10 + r() * 5;
@@ -214,7 +213,7 @@ function opArt(seed: number, c: Colors, uid: string): ReactNode {
     );
   }
 
-  // Bulge: a chessboard whose middle swells towards you.
+  // bulge
   const cols = 10;
   const rows = 14;
   const warp = (t: number) => t - (0.55 * Math.sin(2 * Math.PI * t)) / (2 * Math.PI);
@@ -254,9 +253,7 @@ interface PosterArtProps {
   seed: number;
   colourway: Colourway;
   title: string;
-  /** "print" shows the poster; "room" shows it framed on a wall, for scale. */
   view?: 'print' | 'room';
-  /** Accessible description. Omit when nearby text already names the product. */
   label?: string;
   className?: string;
 }
@@ -274,7 +271,7 @@ export const PosterArt = memo(function PosterArt({ category, seed, colourway, ti
     );
   }
 
-  // Room mock-up: wall, floor, frame with mat, and a little side table for scale.
+  // room mockup
   const pw = 132;
   const ph = pw * (H / W);
   const px = (W - pw) / 2 - 18;

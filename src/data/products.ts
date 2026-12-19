@@ -14,7 +14,7 @@ export const SIZE_DIMENSIONS: Record<SizeId, string> = {
   A2: '42 × 59.4 cm',
 };
 
-/** Compact helper: [price, mrp] for A4, A3 and A2. Prices are explicit so every rupee is visible here. */
+// [price, mrp] for A4, A3, A2
 function sizes(
   a4: [number, number],
   a3: [number, number],
@@ -199,7 +199,7 @@ export function findProduct(id: string): Product | undefined {
   return BY_ID.get(id);
 }
 
-/** The cheapest in-stock size (or the first size when sold out): what a card shows as "from". */
+// cheapest in-stock size, used for the "from" price
 export function baseSize(product: Product): SizeVariant {
   return product.sizes.find((s) => s.inStock) ?? product.sizes[0];
 }

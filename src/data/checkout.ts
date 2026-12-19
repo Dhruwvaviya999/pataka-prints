@@ -1,6 +1,6 @@
 import type { Address } from '../types';
 
-// Mock data for the checkout screen. Nothing here is real.
+// mock data
 
 export const SEED_ADDRESSES: Address[] = [
   {

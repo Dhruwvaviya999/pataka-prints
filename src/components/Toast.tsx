@@ -9,7 +9,6 @@ interface ToastInput {
 
 const ToastContext = createContext<(toast: ToastInput) => void>(() => {});
 
-/** One toast at a time, announced politely to screen readers. Used for "Added to bag" and undo. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<(ToastInput & { id: number }) | null>(null);
   const show = useCallback((t: ToastInput) => setToast({ ...t, id: Date.now() }), []);

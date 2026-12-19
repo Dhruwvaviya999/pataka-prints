@@ -25,7 +25,6 @@ export interface CatalogQuery {
   sort: SortKey;
 }
 
-/** Filters and sorts on the "from" price (the cheapest in-stock size, which is what cards show). */
 export function filterAndSort(products: Product[], query: CatalogQuery): Product[] {
   const q = query.q.trim().toLowerCase();
   const result = products.filter((p) => {

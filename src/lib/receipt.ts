@@ -1,7 +1,6 @@
 import type { Order } from '../types';
 import { formatDateTime, formatDay, formatINR } from './format';
 
-/** A plain-text receipt: readable anywhere, easy to download or share. */
 export function buildReceipt(order: Order): string {
   const row = (label: string, value: string) => `${label.padEnd(22)}${value}`;
   const isCod = order.payment.method === 'cod';
